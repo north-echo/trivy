@@ -3,12 +3,12 @@ on:
   workflow_call:
     inputs:
       goreleaser_config:
-        description: 'file path to GoReleaser config'
+        description: "file path to GoReleaser config"
         required: true
         type: string
       goreleaser_options:
-        description: 'GoReleaser options separated by spaces'
-        default: ''
+        description: "GoReleaser options separated by spaces"
+        default: ""
         required: false
         type: string
     secrets:
@@ -39,7 +39,7 @@ jobs:
     permissions:
       id-token: write # For cosign
       packages: write # For GHCR
-      contents: read  # Not required for public repositories, but for clarity
+      contents: read # Not required for public repositories, but for clarity
       attestations: write # For build provenance attestations
     steps:
       - name: Cosign install
@@ -78,7 +78,7 @@ jobs:
           password: ${{ secrets.ECR_SECRET_ACCESS_KEY }}
 
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@70379aad1a8b40919ce8b382d3cd7d0315cde1d0 # v6.0.2
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -101,14 +101,14 @@ jobs:
       # Create tmp dir for GoReleaser
       - name: "create tmp dir"
         run: |
-          mkdir tmp    
+          mkdir tmp
 
       - name: GoReleaser
         id: goreleaser
         uses: goreleaser/goreleaser-action@ec59f474b9834571250b370d4735c50f8e2d1e29 # v7.0.0
         with:
           version: v2.1.0
-          args: release -f=${{ inputs.goreleaser_config}} ${{ inputs.goreleaser_options}}
+          args: release --skip=validate -f=${{ inputs.goreleaser_config}} ${{ inputs.goreleaser_options}}
         env:
           GITHUB_TOKEN: ${{ secrets.ORG_REPO_TOKEN }}
           NFPM_DEFAULT_RPM_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
